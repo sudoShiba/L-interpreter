@@ -33,11 +33,7 @@ successor :: Program -> Snapshot -> Maybe Snapshot
 successor prog (i, sigma)
   | i < 1 || isTerminal prog (i, sigma) = Nothing
   | otherwise =
-    let currentInst = prog !! fromIntegral (i - 1)
-        statement = case currentInst of
-          Unlabeled s -> s
-          Labeled _ s -> s
-    in Just (stepStatement statement)
+    Just (stepStatement (statementOf (prog !! fromIntegral (i - 1))))
   where
     stepStatement :: Statement -> Snapshot
     stepStatement (Inc v) = -- V <- V + 1
@@ -59,14 +55,6 @@ successor prog (i, sigma)
 
 programVars :: Program -> [Variable]
 programVars = map (statementVar . statementOf)
-  where
-    statementOf (Unlabeled s) = s
-    statementOf (Labeled _ s) = s
-
-    statementVar (Inc v)    = v
-    statementVar (Dec v)    = v
-    statementVar (Noop v)   = v
-    statementVar (Goto v _) = v
 
 initSnapshot :: Program -> [Natural] -> Snapshot
 initSnapshot prog inputs =
@@ -75,7 +63,7 @@ initSnapshot prog inputs =
       eq v  = v := fromMaybe 0 (lookup v given)
   in (1, map eq (OutputVar : vars))
 
-runTrace :: Natural -> Program -> Snapshot -> [Snapshot]
+runTrace :: Natural -> Program -> Snapshot -> Computation
 runTrace 0 _ current = [current]
 runTrace maxSteps prog current =
   current : case successor prog current of

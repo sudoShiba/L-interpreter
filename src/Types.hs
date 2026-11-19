@@ -26,6 +26,16 @@ data Instruction
   | Labeled Label Statement
   deriving (Show, Eq)
 
+statementOf :: Instruction -> Statement
+statementOf (Unlabeled s) = s
+statementOf (Labeled _ s) = s
+
+statementVar :: Statement -> Variable
+statementVar (Inc v)    = v
+statementVar (Dec v)    = v
+statementVar (Noop v)   = v
+statementVar (Goto v _) = v
+
 type Program = [Instruction]
 
 infix 4 :=

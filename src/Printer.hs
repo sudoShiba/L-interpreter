@@ -14,9 +14,6 @@ showProgram prog = unlines (map showInstruction prog)
     labelPrefix (Labeled lbl _) = "[" ++ showLabel lbl ++ "] "
     labelPrefix (Unlabeled _)   = ""
 
-    statementOf (Labeled _ s) = s
-    statementOf (Unlabeled s) = s
-
 showStatement :: Statement -> String
 showStatement (Inc v)      = showVar v ++ " <- " ++ showVar v ++ " + 1"
 showStatement (Dec v)      = showVar v ++ " <- " ++ showVar v ++ " - 1"

@@ -40,12 +40,6 @@ statementCode (Inc _)    = 1
 statementCode (Dec _)    = 2
 statementCode (Goto _ l) = encodeLabel l + 2
 
-statementVar :: Statement -> Variable
-statementVar (Noop v)   = v
-statementVar (Inc v)    = v
-statementVar (Dec v)    = v
-statementVar (Goto v _) = v
-
 encodeProgram :: Program -> Natural
 encodeProgram p = godelNumber (map encodeInstruction p) - 1
 
